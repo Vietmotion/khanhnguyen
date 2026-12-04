@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nguyễn Trọng Thuỳ Khanh — Colorist & Director. Khám phá quá trình chỉnh màu qua một khung hình điện ảnh.">
+<meta name="theme-color" content="#111110">
+<title>Nguyễn Trọng Thuỳ Khanh — Colorist &amp; Director</title>
+<link rel="stylesheet" href="style.css">
+<script src="grade.js" defer></script>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="#intro" aria-label="Khanh, đầu trang">KHANH<span>.</span></a>
+<nav aria-label="Điều hướng"><a href="#grade">Chỉnh màu</a><a href="#about">Giới thiệu</a></nav>
+</header>
+<main>
+<section id="intro" class="sequence" aria-label="Giới thiệu bằng hiệu ứng chỉnh màu">
+<div class="screen">
+<img class="hero" src="hero.jpg" alt="Khung hình minh họa với ánh đèn phản chiếu trên con phố sau mưa" fetchpriority="high">
+<div class="shade"></div>
+<div class="hero-copy opening">
+<p class="overline">COLORIST / DIRECTOR</p>
+<p class="display">Từ khung hình<br><em>đến sắc màu.</em></p>
+<a class="scroll" id="start-grade" href="#grade">CUỘN ĐỂ CHỈNH MÀU</a>
+</div>
+<div class="hero-copy reveal">
+<p class="overline">COLORIST / DIRECTOR</p>
+<h1 class="display">Nguyễn Trọng<br><em>Thuỳ Khanh.</em></h1>
+<a class="scroll" href="#grade">KHÁM PHÁ QUY TRÌNH</a>
+</div>
+<div class="console" aria-hidden="true">
+<div class="console-top"><span>COLOR GRADING</span><strong id="stage">Cân bằng sáng</strong></div>
+<div class="tools">
+<div><i class="wheel"></i><small>Lift</small></div>
+<div><i class="wheel"></i><small>Gamma</small></div>
+<div><i class="wheel"></i><small>Gain</small></div>
+<div class="curve"><svg viewBox="0 0 120 72"><path d="M0 68 C38 68 65 15 120 4"/><circle cx="61" cy="37" r="3"/></svg><small>Curves</small></div>
+</div>
+<div class="nodes"><span>Balance</span><span>Contrast</span><span>Color</span></div>
+</div>
+<div class="rail" aria-hidden="true"><span></span></div>
+</div>
+</section>
+<section id="grade" class="section grade">
+<div class="section-label">QUY TRÌNH CHỈNH MÀU</div>
+<div class="section-body">
+<h2>Một khung hình.<br><em>Hai trạng thái.</em></h2>
+<p>Kéo thanh trượt để so sánh hình ảnh đầu vào mô phỏng với bản màu hoàn thiện.</p>
+<div class="compare">
+<img src="hero.jpg" alt="Bản màu hoàn thiện" loading="lazy">
+<img class="before" src="hero.jpg" alt="" loading="lazy">
+<span class="before-label">Đầu vào</span><span class="after-label">Bản màu</span>
+<div class="divider" aria-hidden="true"><span>↔</span></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Tỷ lệ hiển thị hình ảnh đầu vào">
+</div>
+<div class="steps">
+<div><h3>Cân bằng sáng</h3><p>Dùng Lift, Gamma và Gain để cân bằng vùng tối, trung gian và vùng sáng.</p></div>
+<div><h3>Tạo tương phản</h3><p>Dùng Curves để tạo độ sâu cho hình ảnh và kiểm soát vùng sáng.</p></div>
+<div><h3>Hoàn thiện màu</h3><p>Tinh chỉnh độ bão hòa và cân bằng tông lạnh với ánh đèn ấm.</p></div>
+</div>
+<p class="caption">Ảnh minh họa và mô phỏng quy trình lấy cảm hứng từ DaVinci Resolve.</p>
+</div>
+</section>
+<section id="about" class="section about">
+<div class="section-label">GIỚI THIỆU</div>
+<div class="section-body">
+<h2>Nguyễn Trọng<br><em>Thuỳ Khanh.</em></h2>
+<div class="roles"><div><h3>Colorist</h3><p>Định hình sắc độ, tương phản và không khí cho từng khung hình.</p></div><div><h3>Director</h3><p>Kể chuyện bằng hình ảnh, từ ý tưởng đến nhịp điệu của từng cảnh.</p></div></div>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="#intro">KHANH<span>.</span></a><a href="#intro">Về đầu trang</a></footer>
+</body>
+</html>
+
+
