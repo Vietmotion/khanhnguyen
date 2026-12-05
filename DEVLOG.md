@@ -22,3 +22,8 @@ Nhật ký ghi lại những gì đã làm, quyết định đã chốt và bài
 
 - Tinh chỉnh độ giống gương mặt trong hero.
 - Thêm video showreel, nội dung Works và thông tin Contact khi có dữ liệu thật.
+
+### Xuất bản GitHub Pages
+
+- Repo giữ site trong thư mục dist. GitHub Actions đóng gói thư mục này và triển khai mỗi khi nội dung dist thay đổi trên nhánh main.
+- Sau khi push, kiểm tra workflow deploy và mở URL công khai để xác nhận cả trang chủ lẫn ảnh và font đã tải.
