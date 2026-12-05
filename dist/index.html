@@ -3,75 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nguyễn Trọng Thuỳ Khanh — Colorist & Director. Khám phá quá trình chỉnh màu qua một khung hình điện ảnh.">
-<meta name="theme-color" content="#111110">
+<meta name="theme-color" content="#141312">
+<meta name="description" content="Nguyễn Trọng Thuỳ Khanh — Colorist &amp; Director.">
 <title>Nguyễn Trọng Thuỳ Khanh — Colorist &amp; Director</title>
-<link rel="stylesheet" href="style.css">
-<script src="grade.js" defer></script>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="grade.js?v=5" defer></script>
 </head>
 <body>
 <header class="header">
-<a class="brand" href="#intro" aria-label="Khanh, đầu trang">KHANH<span>.</span></a>
-<nav aria-label="Điều hướng"><a href="#grade">Chỉnh màu</a><a href="#about">Giới thiệu</a></nav>
+<a class="brand" href="#intro">KHANH<span>.</span></a>
+<nav aria-label="Điều hướng"><a href="#color">Màu sắc</a><a href="#about">Giới thiệu</a><a href="works.html">Works</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
-<section id="intro" class="sequence" aria-label="Giới thiệu bằng hiệu ứng chỉnh màu">
-<div class="screen">
-<img class="hero" src="hero.jpg" alt="Khung hình minh họa với ánh đèn phản chiếu trên con phố sau mưa" fetchpriority="high">
-<div class="shade"></div>
-<div class="hero-copy opening">
-<p class="overline">COLORIST / DIRECTOR</p>
-<p class="display">Từ khung hình<br><em>đến sắc màu.</em></p>
-<a class="scroll" id="start-grade" href="#grade">CUỘN ĐỂ CHỈNH MÀU</a>
+<section id="intro" class="sequence" aria-label="Trải nghiệm chỉnh màu">
+<div class="screen" data-stage="0">
+<div class="picture">
+<img id="source" src="hero-khanh-late-sun.png" alt="Khanh bên bàn đọc sách trong thư viện, với nắng cuối ngày chiếu qua cửa sổ" fetchpriority="high">
+<canvas id="frame" aria-hidden="true"></canvas>
 </div>
-<div class="hero-copy reveal">
-<p class="overline">COLORIST / DIRECTOR</p>
-<h1 class="display">Nguyễn Trọng<br><em>Thuỳ Khanh.</em></h1>
-<a class="scroll" href="#grade">KHÁM PHÁ QUY TRÌNH</a>
+<div class="reveal hero-copy">
+<p class="eyebrow">COLORIST / DIRECTOR</p>
+<h1>Nguyễn Trọng <em>Thuỳ Khanh</em></h1>
+<a class="text-link" href="#color">Khám phá thế giới màu sắc của Khanh <span aria-hidden="true">↓</span></a>
 </div>
-<div class="console" aria-hidden="true">
-<div class="console-top"><span>COLOR GRADING</span><strong id="stage">Cân bằng sáng</strong></div>
-<div class="tools">
-<div><i class="wheel"></i><small>Lift</small></div>
-<div><i class="wheel"></i><small>Gamma</small></div>
-<div><i class="wheel"></i><small>Gain</small></div>
-<div class="curve"><svg viewBox="0 0 120 72"><path d="M0 68 C38 68 65 15 120 4"/><circle cx="61" cy="37" r="3"/></svg><small>Curves</small></div>
+<div class="picker-animation" aria-hidden="true">
+  <span class="sample-ring"></span>
+  <svg viewBox="0 0 64 64"><path d="M6 57l5-14 24-24-4-4 6-6 5 5 6-6a6 6 0 0 1 8 8l-6 6 5 5-6 6-4-4-24 24-15 4Z"/><path d="m11 43 10 10M35 19l10 10"/></svg>
 </div>
-<div class="nodes"><span>Balance</span><span>Contrast</span><span>Color</span></div>
+<div class="curve-animation" aria-hidden="true">
+  <svg viewBox="0 0 240 120">
+    <path class="grid" d="M60 0V120 M120 0V120 M180 0V120 M0 30H240 M0 60H240 M0 90H240 M0 120L240 0"/>
+    <path id="curve-line"/>
+    <circle class="curve-point" data-point="6" r="4"/>
+    <circle class="curve-point" data-point="18" r="4"/>
+  </svg>
 </div>
-<div class="rail" aria-hidden="true"><span></span></div>
+<div class="wheels-animation" aria-hidden="true">
+  <div class="wheel"><span></span><small>Lift</small></div>
+  <div class="wheel"><span></span><small>Gamma</small></div>
+  <div class="wheel"><span></span><small>Gain</small></div>
+</div>
+</div>
+<div class="scroll-marker" id="wb" data-scroll-stage="1" aria-hidden="true"></div>
+<div class="scroll-marker" data-scroll-stage="2" aria-hidden="true"></div>
+<div class="scroll-marker" id="contrast" aria-hidden="true"></div>
+<div class="scroll-marker" id="grading" data-scroll-stage="3" aria-hidden="true"></div>
+<div class="scroll-marker" id="finish" data-scroll-stage="4" aria-hidden="true"></div>
+</section>
+<section id="color" class="section">
+<div class="section-head"><p class="eyebrow">MÀU SẮC</p><h2>Màu cũng cần <em>nêm nếm.</em></h2>
+<p>Làm màu cũng giống như nấu ăn. Mỗi tông màu là một công thức gia vị riêng, và mỗi món cần một cách nêm khác nhau. Có cảnh cần chút ấm để giữ cảm giác thân thuộc, có cảnh cần vị lạnh để khoảng lặng hiện rõ hơn. Chọn đúng màu là cách làm nổi bật điều vốn có trong từng thước phim.</p></div>
+<div class="looks">
+<button class="look amber" type="button" aria-pressed="false" aria-label="Xem màu cảnh nắng trên bàn trà"><span class="still" aria-hidden="true"></span></button>
+<button class="look blue" type="button" aria-pressed="false" aria-label="Xem màu cảnh bờ biển mờ sương"><span class="still" aria-hidden="true"></span></button>
+<button class="look violet" type="button" aria-pressed="false" aria-label="Xem màu cảnh cánh diều lúc chạng vạng"><span class="still" aria-hidden="true"></span></button>
+<button class="look red" type="button" aria-pressed="false" aria-label="Xem màu cảnh chợ hoa về đêm"><span class="still" aria-hidden="true"></span></button>
+<button class="look green" type="button" aria-pressed="false" aria-label="Xem màu cảnh đồng lúa trong sương"><span class="still" aria-hidden="true"></span></button>
+<button class="look gold" type="button" aria-pressed="false" aria-label="Xem màu cảnh bóc quýt dưới đèn"><span class="still" aria-hidden="true"></span></button>
 </div>
 </section>
-<section id="grade" class="section grade">
-<div class="section-label">QUY TRÌNH CHỈNH MÀU</div>
-<div class="section-body">
-<h2>Một khung hình.<br><em>Hai trạng thái.</em></h2>
-<p>Kéo thanh trượt để so sánh hình ảnh đầu vào mô phỏng với bản màu hoàn thiện.</p>
-<div class="compare">
-<img src="hero.jpg" alt="Bản màu hoàn thiện" loading="lazy">
-<img class="before" src="hero.jpg" alt="" loading="lazy">
-<span class="before-label">Đầu vào</span><span class="after-label">Bản màu</span>
-<div class="divider" aria-hidden="true"><span>↔</span></div>
-<input id="split" type="range" min="0" max="100" value="50" aria-label="Tỷ lệ hiển thị hình ảnh đầu vào">
+<section id="about" class="section feature">
+<p class="eyebrow">GIỚI THIỆU</p>
+<div>
+<h2>Nguyễn Trọng <em>Thuỳ Khanh</em></h2>
+<div class="about-details">
+<img class="about-portrait" src="khanh-portrait.png" alt="Chân dung Nguyễn Trọng Thuỳ Khanh" width="490" height="600" loading="lazy" decoding="async">
+<div lang="en">
+<p>A filmmaker with a strong foundation in color and storytelling.</p>
+<p>Graduated top of class with a Master of Film Production from Lincoln University, UK (2020).</p>
+<p>Founder of Colorholic Media, a boutique post-production studio renowned for bespoke color grading and visual storytelling.</p>
 </div>
-<div class="steps">
-<div><h3>Cân bằng sáng</h3><p>Dùng Lift, Gamma và Gain để cân bằng vùng tối, trung gian và vùng sáng.</p></div>
-<div><h3>Tạo tương phản</h3><p>Dùng Curves để tạo độ sâu cho hình ảnh và kiểm soát vùng sáng.</p></div>
-<div><h3>Hoàn thiện màu</h3><p>Tinh chỉnh độ bão hòa và cân bằng tông lạnh với ánh đèn ấm.</p></div>
 </div>
-<p class="caption">Ảnh minh họa và mô phỏng quy trình lấy cảm hứng từ DaVinci Resolve.</p>
 </div>
 </section>
-<section id="about" class="section about">
-<div class="section-label">GIỚI THIỆU</div>
-<div class="section-body">
-<h2>Nguyễn Trọng<br><em>Thuỳ Khanh.</em></h2>
-<div class="roles"><div><h3>Colorist</h3><p>Định hình sắc độ, tương phản và không khí cho từng khung hình.</p></div><div><h3>Director</h3><p>Kể chuyện bằng hình ảnh, từ ý tưởng đến nhịp điệu của từng cảnh.</p></div></div>
-</div>
+<section id="showreel" class="section" aria-labelledby="showreel-title">
+<h2 id="showreel-title" class="eyebrow">Showreel</h2>
+<div class="reel"><p>Video sẽ được cập nhật.</p></div>
 </section>
+<section id="works" class="section feature"><p class="eyebrow">DỰ ÁN</p><div><h2>Works</h2><a class="text-link" href="works.html">Xem Works <span aria-hidden="true">↗</span></a></div></section>
+<section id="contact" class="section feature"><p class="eyebrow">LIÊN HỆ</p><div><h2>Contact</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><a class="text-link" href="contact.html">Trang liên hệ <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer><a class="brand" href="#intro">KHANH<span>.</span></a><a href="#intro">Về đầu trang</a></footer>
+<footer><a class="brand" href="#intro">KHANH<span>.</span></a><a class="text-link" href="#intro">Về đầu trang ↑</a></footer>
 </body>
 </html>
-
-
